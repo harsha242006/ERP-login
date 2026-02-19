@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Receipt - KSR College of Technology</title>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .heading {
+      background-color: #00aced;
+      padding: 20px;
+      font-size: 26px;
+      font-weight: bold;
+      text-align: center;
+    }
+    .content {
+      margin: 50px auto;
+      text-align: center;
+    }
+
+    label {
+      font-size: 18px;
+      margin-right: 10px;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      font-size: 16px;
+      width: 200px;
+      border-radius: 6px;
+      border: none;
+    }
+
+    button {
+      padding: 10px 16px;
+      font-size: 16px;
+      margin-left: 10px;
+      background-color: #1e90ff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1565c0;
+    }
+
+    .print-section {
+      margin-top: 40px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="heading">KSR College of Technology</div>
+  <div class="content">
+    <label for="receiptNumber">Enter Receipt Number:</label>
+    <input type="text" id="receiptNumber" placeholder="10001">
+    <button onclick="printReceipt()">Print</button>
+    <div class="print-section" id="receiptOutput">
+    
+    </div>
+  </div>
+
+  <script>
+    function printReceipt() {
+      const receiptNum = document.getElementById("receiptNumber").value;
+      const outputDiv = document.getElementById("receiptOutput");
+
+      if (receiptNum.trim() === "") {
+        alert("Please enter a receipt number.");
+        return;
+      }
+
+      outputDiv.innerHTML = `
+        <hr style="margin: 40px 0; border-color: #555;">
+        <div>
+          <h2>Receipt</h2>
+          <p><strong>Receipt Number:</strong> ${receiptNum}</p>
+          <p><strong>Paid To:</strong> KSR College of Technology</p>
+          <p><strong>Amount:</strong> ₹27,000</p>
+          <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+          <p>Thank you for your payment.</p>
+        </div>
+      `;
+
+      window.print();
+    }
+  </script>
+
+</body>
+</html>

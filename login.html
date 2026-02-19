@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>KSR ERP Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: black;
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+    .main-heading {
+      text-align: center;
+      font-size: 28px;
+      color: #00aced;
+      margin-top: 30px;
+      font-weight: bold;
+    }
+
+    .address {
+      text-align: center;
+      font-size: 14px;
+      color: #ccc;
+      margin-top: 5px;
+      margin-bottom: 20px;
+    }
+
+    .sub-heading {
+      text-align: center;
+      font-size: 20px;
+      color: #66cfff;
+      margin-bottom: 20px;
+    }
+
+    .container {
+      background-color: #1e1e1e;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+      text-align: center;
+      width: 300px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      color: #00aced;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"], input[type="date"] {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 6px;
+      background-color: #333;
+      color: white;
+    }
+
+    input::placeholder {
+      color: #aaa;
+    }
+
+    button {
+      width: 95%;
+      padding: 10px;
+      background-color: #00aced;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #0084b4;
+    }
+
+    .message {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .forgot-link {
+      display: block;
+      margin-top: 12px;
+      color: #66cfff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-heading">KSR EDUCATIONAL INSTITUTIONS</div>
+  <div class="address">KSR Kalvi Nagar, Thovakavadi, Tiruchengode, Namakkal- 637 215</div>
+  <div class="sub-heading">ERP Portal Login Page</div>
+
+  <div class="container">
+    <h2>KSR College of Technology</h2>
+    <input type="text" id="username" placeholder="Enter Username" required>
+    <input type="date" id="dob" required>
+    <button onclick="login()">Login</button>
+    <a class="forgot-link" href="#" onclick="forgotPassword()">Forgot Password?</a>
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    const users = [
+      { username: "Abi", dob: "2003-01-30" },
+      { username: "Harsha", dob: "2006-07-24" },
+      { username: "Yuva", dob: "1984-05-11" },
+      { username: "Kavya", dob: "2002-08-28" }
+    ];
+
+    function login() {
+      const username = document.getElementById("username").value.trim();
+      const dob = document.getElementById("dob").value;
+      const messageBox = document.getElementById("message");
+      const matchedUser = users.find(user => 
+        user.username === username && user.dob === dob
+      );
+
+      if (matchedUser) {
+        messageBox.style.color = "lightgreen";
+        messageBox.innerText = "Login successful! Redirecting...";
+        setTimeout(() => {
+          window.location.href = "dashboard.html";
+        }, 100);
+      } else {
+        messageBox.style.color = "red";
+        messageBox.innerText = "Invalid username or password.";
+      }
+    }
+
+    function forgotPassword() {
+      const username = document.getElementById("username").value.trim();
+      if (username) {
+        alert("Password reset link sent to the registered email for user: " + username);
+      } else {
+        alert("Please enter your username to reset password.");
+      }
+    }
+  </script>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Syllabus - KSR College of Technology</title>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+
+    .heading {
+      background-color: #00aced;
+      padding: 20px;
+      font-size: 26px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .sub-heading {
+      font-size: 20px;
+      color: #66cfff;
+      text-align: center;
+      margin: 30px 0 10px;
+    }
+
+    .semester-select {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .semester-select label {
+      font-size: 16px;
+      color: #ccc;
+    }
+
+    .syllabus-table {
+      width: 80%;
+      margin: 20px auto;
+      border-collapse: collapse;
+    }
+
+    .syllabus-table th,
+    .syllabus-table td {
+      border: 1px solid #444;
+      padding: 12px;
+      text-align: left;
+    }
+
+    .syllabus-table th {
+      background-color: #1e90ff;
+      color: white;
+    }
+
+    .syllabus-table td {
+      background-color: #1e1e1e;
+    }
+
+    .back-btn {
+      display: block;
+      width: 200px;
+      margin: 30px auto;
+      padding: 12px;
+      background-color: #1e90ff;
+      text-align: center;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    .back-btn:hover {
+      background-color: #1565c0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="heading">KSR College of Technology</div>
+  <div class="sub-heading">B.Tech Information Technology 2020–2024</div>
+
+  <div class="semester-select">
+    <label for="semester">Semester:</label>
+    <select id="semester" onchange="updateSubjects()">
+      <option value="1">1st Semester</option>
+      <option value="2">2nd Semester</option>
+      <option value="3">3rd Semester</option>
+      <option value="4">4th Semester</option>
+      <option value="5">5th Semester</option>
+      <option value="6">6th Semester</option>
+      <option value="7">7th Semester</option>
+      <option value="8">8th Semester</option>
+    </select>
+  </div>
+
+  <table class="syllabus-table" id="syllabusTable">
+    <thead>
+      <tr>
+        <th>Course Code</th>
+        <th>Course Name</th>
+      </tr>
+    </thead>
+    <tbody id = "syllabusBody">
+    </tbody> 
+  </table>
+  <a href="dashboard.html" class="back-btn">Back to Dashboard</a>
+
+  <script>
+    const syllabusData = {
+      "1": [
+        ["60IT101", "Mathematics - I"],
+        ["60IT102", "Engineering Physics"],
+        ["60IT103", "Problem Solving using C"],
+        ["60IT104", "Communicative English"],
+        ["60IT105", "Basic Electrical & Electronics"],
+        ["60IT106", "Engineering Graphics"]
+      ],
+      "2": [
+        ["60IT201", "Mathematics - II"],
+        ["60IT202", "Engineering Chemistry"],
+        ["60IT203", "Data Structures"],
+        ["60IT204", "Digital Logic Design"],
+        ["60IT205", "Object Oriented Programming"],
+        ["60IT206", "Environmental Science"]
+      ],
+      "3": [
+        ["60IT301", "Discrete Mathematics"],
+        ["60IT302", "Computer Organization"],
+        ["60IT303", "Java Programming"],
+        ["60IT304", "Database Management Systems"],
+        ["60IT305", "Operating Systems"],
+        ["60IT306", "Professional Communication"]
+      ],
+      "4": [
+        ["60IT401", "Design and Analysis of Algorithms"],
+        ["60IT402", "Computer Networks"],
+        ["60IT403", "Web Technologies"],
+        ["60IT404", "Software Engineering"],
+        ["60IT405", "Python Programming"],
+        ["60IT406", "Soft Skills"]
+      ],
+      "5": [
+        ["60IT501", "Theory of Computation"],
+        ["60IT502", "Compiler Design"],
+        ["60IT503", "Mobile Computing"],
+        ["60IT504", "Cloud Computing"],
+        ["60IT505", "Machine Learning"],
+        ["60IT506", "Mini Project"]
+      ],
+      "6": [
+        ["60IT601", "Artificial Intelligence"],
+        ["60IT602", "Cyber Security"],
+        ["60IT603", "IoT Fundamentals"],
+        ["60IT604", "Agile Software Dev"],
+        ["60IT605", "Big Data Analytics"],
+        ["60IT606", "Open Elective - I"]
+      ],
+      "7": [
+        ["60IT701", "Blockchain Technology"],
+        ["60IT702", "DevOps"],
+        ["60IT703", "Deep Learning"],
+        ["60IT704", "Open Elective - II"],
+        ["60IT705", "Professional Ethics"],
+        ["60IT706", "Technical Seminar"]
+      ],
+      "8": [
+        ["60IT801", "Project Work"],
+        ["60IT802", "Internship"],
+        ["60IT803", "Entrepreneurship Development"],
+        ["60IT804", "Comprehensive Viva"],
+        ["60IT805", "AI Capstone Project"],
+        ["60IT806", "Innovative Product Lab"]
+      ]
+    };
+    function updateSubjects() {
+      const semester = document.getElementById("semester").value;
+      const tbody = document.getElementById("syllabusBody");
+      tbody.innerHTML = "";
+      const subjects = syllabusData[semester];
+      subjects.forEach(([code, name]) => {
+        const row = `<tr><td>${code}</td><td>${name}</td></tr>`;
+        tbody.innerHTML += row;
+      });
+    }
+    window.onload = updateSubjects;
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Academic Status - KSR College of Technology</title>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+
+    .heading {
+      background-color: #00aced;
+      padding: 20px;
+      font-size: 26px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .sub-heading {
+      font-size: 20px;
+      color: #66cfff;
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .semester-select {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .semester-select label {
+      font-size: 16px;
+      color: #ccc;
+    }
+
+    .status-table {
+      width: 80%;
+      margin: 20px auto;
+      border-collapse: collapse;
+    }
+
+    .status-table th,
+    .status-table td {
+      border: 1px solid #444;
+      padding: 12px;
+      text-align: left;
+    }
+
+    .status-table th {
+      background-color: #1e90ff;
+      color: white;
+    }
+
+    .status-table td {
+      background-color: #1e1e1e;
+    }
+
+    .cgpa-section {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      color: #66ffcc;
+    }
+
+    .back-btn {
+      display: block;
+      width: 200px;
+      margin: 30px auto;
+      padding: 12px;
+      background-color: #1e90ff;
+      text-align: center;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    .back-btn:hover {
+      background-color: #1565c0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="heading">KSR College of Technology</div>
+  <div class="sub-heading">Academic Status</div>
+
+  <div class="semester-select">
+    <label for="semester">Semester:</label>
+    <select id="semester" onchange="updateAcademicStatus()">
+      <option value="1">1st Semester</option>
+      <option value="2">2nd Semester</option>
+      <option value="3">3rd Semester</option>
+      <option value="4">4th Semester</option>
+      <option value="5">5th Semester</option>
+      <option value="6">6th Semester</option>
+      <option value="7">7th Semester</option>
+      <option value="8">8th Semester</option>
+    </select>
+  </div>
+
+  <table class="status-table">
+    <thead>
+      <tr>
+        <th>Subject</th>
+        <th>Grade</th>
+      </tr>
+    </thead>
+    <tbody id="statusBody">
+    </tbody>
+  </table>
+
+  <div class="cgpa-section" id="cgpaDisplay">
+    CGPA: <strong>9.3</strong>
+  </div>
+
+  <a href="dashboard.html" class="back-btn">Back to Dashboard</a>
+
+  <script>
+    const academicData = {
+      "1": {
+        cgpa: "8.7",
+        grades: [
+          ["Mathematics - I", "A"],
+          ["Engineering Physics", "A+"],
+          ["Problem Solving using C", "O"],
+          ["Communicative English", "A+"],
+          ["Basic Electrical", "A"],
+          ["Engineering Graphics", "A+"]
+        ]
+      },
+      "2": {
+        cgpa: "8.9",
+        grades: [
+          ["Mathematics - II", "A+"],
+          ["Engineering Chemistry", "A"],
+          ["Data Structures", "O"],
+          ["Digital Logic Design", "A+"],
+          ["OOP in C++", "A"],
+          ["Environmental Science", "A+"]
+        ]
+      },
+      "3": {
+        cgpa: "9.1",
+        grades: [
+          ["Discrete Mathematics", "A+"],
+          ["Computer Organization", "O"],
+          ["Java Programming", "A+"],
+          ["DBMS", "A"],
+          ["Operating Systems", "A+"],
+          ["Professional Communication", "O"]
+        ]
+      },
+      "4": {
+        cgpa: "9.2",
+        grades: [
+          ["DAA", "A+"],
+          ["Computer Networks", "O"],
+          ["Web Technologies", "A"],
+          ["Software Engineering", "A+"],
+          ["Python Programming", "A"],
+          ["Soft Skills", "A+"]
+        ]
+      },
+      "5": {
+        cgpa: "9.4",
+        grades: [
+          ["Theory of Computation", "A+"],
+          ["Compiler Design", "O"],
+          ["Mobile Computing", "A+"],
+          ["Cloud Computing", "A"],
+          ["Machine Learning", "A+"],
+          ["Mini Project", "O"]
+        ]
+      },
+      "6": {
+        cgpa: "9.3",
+        grades: [
+          ["Artificial Intelligence", "A+"],
+          ["Database Management System", "A"],
+          ["Operating System", "O"],
+          ["Software Engineering", "A+"],
+          ["Java Programming", "A+"],
+          ["C Programming", "O"]
+        ]
+      },
+      "7": {
+        cgpa: "9.5",
+        grades: [
+          ["Blockchain Technology", "O"],
+          ["DevOps", "A+"],
+          ["Deep Learning", "A+"],
+          ["Open Elective II", "A"],
+          ["Professional Ethics", "A+"],
+          ["Technical Seminar", "O"]
+        ]
+      },
+      "8": {
+        cgpa: "9.8",
+        grades: [
+          ["Project Work", "O"],
+          ["Internship", "O"],
+          ["Entrepreneurship Development", "A+"],
+          ["Comprehensive Viva", "A+"],
+          ["Capstone Project", "O"],
+          ["Innovative Lab", "O"]
+        ]
+      }
+    };
+
+    function updateAcademicStatus() {
+      const semester = document.getElementById("semester").value;
+      const tbody = document.getElementById("statusBody");
+      const cgpaDisplay = document.getElementById("cgpaDisplay");
+
+      tbody.innerHTML = ""; 
+
+      const data = academicData[semester];
+      data.grades.forEach(([subject, grade]) => {
+        const row = `<tr><td>${subject}</td><td>${grade}</td></tr>`;
+        tbody.innerHTML += row;
+      });
+
+      cgpaDisplay.innerHTML = `CGPA: <strong>${data.cgpa}</strong>`;
+    }
+    window.onload = updateAcademicStatus;
+  </script>
+
+</body>
+</html>
